@@ -524,8 +524,8 @@ body { padding-bottom: 46px; }
 
 @media (max-width: 860px) {
   .hero { height: 92svh; min-height: 560px; }
-  .hero-name { top: 40%; }
-  .hero-person { height: 74%; }
+  .hero-name { top: 28%; }
+  .hero-person { height: 68%; }
   .hero-side { top: auto; bottom: calc(clamp(70px, 9vh, 110px) + 64px); font-size: 13px; max-width: 46%; }
   .hero-bottom { bottom: 64px; }
   .hero-cta { display: none; }
