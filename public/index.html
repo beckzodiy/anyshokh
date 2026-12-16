@@ -3,42 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shohruhbek Kodirov — Video Editor, Videographer &amp; SMM</title>
-  <meta name="description" content="Shohruhbek Kodirov (Shohruh) — video editor, videographer and social media marketer. Reels, promo videos and social media for restaurants, cafés and small businesses.">
-  <meta property="og:title" content="Shohruhbek Kodirov — Video Editor, Videographer & SMM">
-  <meta property="og:description" content="Reels, promo videos and social media for restaurants, cafés and small businesses.">
+  <title>SHOKH — SMM Specialist &amp; Video Editor</title>
+  <meta name="description" content="Shohruhbek Kodirov (Shokh) — SMM specialist and video editor. Reels, edits and social media for brands, restaurants and small businesses.">
+  <meta property="og:title" content="SHOKH — SMM Specialist & Video Editor">
+  <meta property="og:description" content="Creative content, strategic social media and powerful visuals.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://anyshokh.com/">
   <meta property="og:image" content="https://anyshokh.com/assets/shohruh.jpg">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#070707">
   <link rel="canonical" href="https://anyshokh.com/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
-  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <header class="nav" id="top">
-    <a class="logo" href="#top" aria-label="ANYSHOKH home"><span class="rec" aria-hidden="true"></span>ANYSHOKH</a>
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
+    <a class="logo" href="#top">SHOKH</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#top">Home</a>
       <a href="#about">About</a>
-      <a class="nav-cta" href="#contact">Hire me</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO (glowing name) -->
     <section class="hero" aria-labelledby="hero-name">
       <video class="hero-reel" id="heroReel" muted loop playsinline autoplay hidden></video>
       <div class="hero-spot" aria-hidden="true"></div>
-      <h1 class="hero-name" id="hero-name"><span id="heroBig" data-full="SHOHRUH" data-short="SHOKH">SHOHRUH</span><span class="sr-only"> — Shohruhbek Kodirov, video editor, videographer and SMM</span></h1>
+      <h1 class="hero-name" id="hero-name"><span id="heroBig" data-full="SHOHRUH" data-short="SHOKH">SHOHRUH</span><span class="sr-only"> — Shohruhbek Kodirov, SMM specialist and video editor</span></h1>
       <img class="hero-person" id="heroPortrait" src="/assets/hero-portrait.webp" alt="Shohruhbek Kodirov" fetchpriority="high">
       <div class="grain" aria-hidden="true"></div>
 
@@ -52,68 +53,67 @@
       </div>
     </section>
 
-    <!-- WORK -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="section-head">
-        <p class="kicker">01 — Work</p>
-        <h2 id="work-title">Selected work</h2>
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter work"></div>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" hidden>
-        <p class="empty-title">New work is being uploaded.</p>
-        <p>Want to see examples right now? <a href="#contact">Message me</a> and I'll send them.</p>
-      </div>
-    </section>
+    <div class="page">
+      <!-- FIND ME ONLINE -->
+      <section class="online" id="online" aria-labelledby="online-title">
+        <h2 id="online-title">Find me<br>online.</h2>
+        <span class="vline" aria-hidden="true"></span>
+        <div class="online-icons" id="onlineIcons"></div>
+      </section>
 
-    <!-- 3D FILM STRIP -->
-    <div class="filmstrip" aria-hidden="true"><canvas id="filmstrip"></canvas></div>
+      <!-- BEHIND THE SCREEN -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <figure class="about-photo">
+          <img id="aboutPhoto" src="/assets/shohruh.jpg" alt="Portrait of Shohruhbek Kodirov" loading="lazy">
+        </figure>
+        <div class="about-text">
+          <h2 id="about-title">Behind<br>the screen.</h2>
+          <span class="hline" aria-hidden="true"></span>
+          <div id="aboutText"></div>
+          <ul class="facts">
+            <li><strong>Languages</strong><span id="aboutLanguages"></span></li>
+            <li><strong>Based in</strong><span id="aboutBased"></span></li>
+          </ul>
+        </div>
+      </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services" aria-labelledby="services-title">
-      <div class="section-head">
-        <p class="kicker">02 — Services</p>
-        <h2 id="services-title">What I do</h2>
-      </div>
-      <div class="services" id="servicesList"></div>
-    </section>
+      <!-- WHAT I DO -->
+      <section class="block" id="services" aria-labelledby="services-title">
+        <div class="block-head"><h2 id="services-title">What I do.</h2><span class="rule" aria-hidden="true"></span></div>
+        <div class="services" id="servicesList"></div>
+      </section>
 
-    <!-- PROCESS -->
-    <section class="section" aria-labelledby="process-title">
-      <div class="section-head">
-        <p class="kicker">03 — Process</p>
-        <h2 id="process-title">How we work</h2>
-      </div>
-      <ol class="process" id="processList"></ol>
-    </section>
+      <!-- SELECTED PROJECTS -->
+      <section class="block" id="work" aria-labelledby="work-title">
+        <div class="block-head"><h2 id="work-title">Selected projects.</h2><span class="rule" aria-hidden="true"></span></div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="projects" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <p>New projects are being uploaded. <a href="#contact">Message me</a> and I'll send examples.</p>
+        </div>
+      </section>
 
-    <!-- ABOUT -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <figure class="about-photo">
-        <img id="aboutPhoto" src="/assets/shohruh.jpg" alt="Portrait of Shohruhbek Kodirov" loading="lazy">
-      </figure>
-      <div class="about-text">
-        <p class="kicker">04 — About</p>
-        <h2 id="about-title">Hi, I'm Shohruh.</h2>
-        <div id="aboutText"></div>
-        <ul class="facts">
-          <li><strong>Languages</strong><span id="aboutLanguages"></span></li>
-          <li><strong>Based in</strong><span id="aboutBased"></span></li>
-        </ul>
-      </div>
-    </section>
+      <!-- TOOLS -->
+      <section class="block" id="tools" aria-labelledby="tools-title">
+        <div class="block-head"><h2 id="tools-title">Tools &amp; software.</h2><span class="rule" aria-hidden="true"></span></div>
+        <ul class="tools" id="toolsList"></ul>
+      </section>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <p class="kicker">05 — Contact</p>
-      <h2 id="contact-title">Got a project?<br><span class="outline">Let's talk.</span></h2>
-      <div class="contact-actions" id="contactActions"></div>
-    </section>
+      <!-- CONTACT -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let's create<br>something great.</h2>
+        <span class="vline" aria-hidden="true"></span>
+        <div class="contact-icons" id="contactIcons"></div>
+        <a class="contact-btn" id="contactBtn" href="#">Contact me <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Shohruhbek Kodirov</span>
-    <a href="#top">Back to top ↑</a>
+    <span class="footer-logo">SHOKH</span>
+    <span class="muted">© <span id="year"></span> All rights reserved.</span>
+    <span class="rule" aria-hidden="true"></span>
+    <span class="muted">Create. Edit. Inspire.</span>
   </footer>
 
   <nav class="timeline" id="timeline" aria-label="Page timeline">
@@ -132,6 +132,5 @@
   </dialog>
 
   <script type="module" src="/app.js"></script>
-  <script type="module" src="/filmstrip.js"></script>
 </body>
 </html>

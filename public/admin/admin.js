@@ -50,7 +50,7 @@ async function openEditor() {
   content = await (await fetch("/api/content", { cache: "no-store" })).json();
   content.works = content.works || [];
   content.services = content.services || [];
-  content.process = content.process || [];
+  content.tools = content.tools || [];
   content.hero = content.hero || {};
   content.about = content.about || {};
   content.contact = content.contact || {};
@@ -373,6 +373,10 @@ function setPath(obj, path, value) {
 document.querySelectorAll("[data-bind]").forEach((input) => {
   input.addEventListener("input", () => { setPath(content, input.dataset.bind, input.value); setDirty(true); });
 });
+$("toolsInput").addEventListener("input", (e) => {
+  content.tools = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
+  setDirty(true);
+});
 $("portraitInput").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   e.target.value = "";
@@ -390,9 +394,9 @@ $("portraitInput").addEventListener("change", async (e) => {
 function renderAll() {
   document.querySelectorAll("[data-bind]").forEach((input) => { input.value = getPath(content, input.dataset.bind) || ""; });
   $("portraitPreview").src = content.hero.portrait || "/assets/hero-portrait.webp";
+  $("toolsInput").value = (content.tools || []).join(", ");
   renderWorks();
   renderList("services");
-  renderList("process");
   renderShowreel();
   $("aboutPhoto").src = content.about.photo || "/assets/shohruh.jpg";
 }

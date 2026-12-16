@@ -7,17 +7,35 @@ function el(tag, cls, text) {
   if (text) n.textContent = text;
   return n;
 }
+function setText(id, value) { if (value !== undefined && value !== null && $(id)) $(id).textContent = value; }
 
-function escapeHtml(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* ---------------- icons ---------------- */
+const ICONS = {
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.3-4-1.1v6.4c0 3.4-2.4 5.9-5.8 5.9S5 18.9 5 15.7c0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.1 0 1.3 1 2.3 2.4 2.3s2.5-1 2.5-2.6V3h3.4z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3L10 15z"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.4 13 1.8 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.5 1.1z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
+  email: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.4 8-5.4V7h-.4L12 12.2z"/></svg>',
+};
+const SERVICE_ICONS = {
+  social: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 40h32"/><rect x="11" y="28" width="6" height="10"/><rect x="21" y="22" width="6" height="16"/><rect x="31" y="16" width="6" height="22"/><path d="M10 22 20 14l7 5 12-11"/><path d="M33 8h6v6"/></svg>',
+  edit: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="18" width="34" height="22" rx="2"/><path d="M7 18 9 10l32 0-2 8"/><path d="M15 10l-3 8M24 10l-3 8M33 10l-3 8"/><path d="M13 26h22M13 32h14"/></svg>',
+  content: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 10H10a2 2 0 0 0-2 2v26a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V26"/><path d="M34 7l7 7-16 16h-7v-7z"/></svg>',
+  reels: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="9"/><path d="M7 17h34M16 7l5 10M27 7l5 10"/><path d="M21 23v11l9-5.5z" fill="currentColor"/></svg>',
+  shoot: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="14" width="28" height="22" rx="3"/><path d="M33 22l10-6v18l-10-6z"/><circle cx="14" cy="21" r="2"/></svg>',
+  ads: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg>',
+};
+function serviceIcon(title) {
+  const t = String(title || "").toLowerCase();
+  if (/reel|short/.test(t)) return SERVICE_ICONS.reels;
+  if (/social|smm|manage/.test(t)) return SERVICE_ICONS.social;
+  if (/edit/.test(t)) return SERVICE_ICONS.edit;
+  if (/shoot|film|camera/.test(t)) return SERVICE_ICONS.shoot;
+  if (/\bads?\b|target|campaign/.test(t)) return SERVICE_ICONS.ads;
+  return SERVICE_ICONS.content;
 }
-
-// "Videos that\n*stop the* scroll." -> line breaks + outlined words
-function rich(s) {
-  return escapeHtml(s).replace(/\*([^*]+)\*/g, '<span class="outline">$1</span>').replace(/\n/g, "<br>");
-}
-
-function setText(id, value) { if (value !== undefined && $(id)) $(id).textContent = value; }
 
 /* ---------------- video helpers ---------------- */
 function youtubeId(url) {
@@ -36,104 +54,111 @@ function thumbFor(w) {
   }
   return "";
 }
+function fmtDur(sec) {
+  sec = Math.round(Number(sec) || 0);
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+}
+
+/* ---------------- links from contact settings ---------------- */
+function linksFrom(contact) {
+  const wa = contact.whatsapp ? "https://wa.me/" + String(contact.whatsapp).replace(/\D/g, "") : "";
+  return {
+    instagram: contact.instagram || "",
+    tiktok: contact.tiktok || "",
+    youtube: contact.youtube || "",
+    telegram: contact.telegram || "",
+    linkedin: contact.linkedin || "",
+    whatsapp: wa,
+    email: contact.email ? "mailto:" + contact.email : "",
+  };
+}
+function iconLink(key, href, cls) {
+  const a = el("a", cls);
+  a.href = href;
+  if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+  a.setAttribute("aria-label", key);
+  a.innerHTML = ICONS[key];
+  return a;
+}
 
 /* ---------------- render ---------------- */
 function render(c) {
   const hero = c.hero || {};
+  const contact = c.contact || {};
+  const links = linksFrom(contact);
+
+  // HERO (glowing name)
   if (hero.bigText) $("heroBig").dataset.full = hero.bigText;
   if (hero.bigTextMobile) $("heroBig").dataset.short = hero.bigTextMobile;
   setText("heroEyebrow", hero.eyebrow);
   setText("heroRight", hero.right);
   if (hero.portrait) $("heroPortrait").src = hero.portrait;
   fitName();
-
   if (c.showreel) {
     const reel = $("heroReel");
     reel.src = c.showreel;
     reel.hidden = false;
-    document.body.classList.add("has-reel");
   }
-
-  // round social icons bottom-left, handle bottom-right
-  const contact0 = c.contact || {};
   const socials = $("heroSocials");
   socials.innerHTML = "";
-  const icons = {
-    instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
-    tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.3-4-1.1v6.4c0 3.4-2.4 5.9-5.8 5.9S5 18.9 5 15.7c0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.1 0 1.3 1 2.3 2.4 2.3s2.5-1 2.5-2.6V3h3.4z"/></svg>',
-    telegram: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.4 13 1.8 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.5 1.1z"/></svg>',
-    whatsapp: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
-  };
-  const addSocial = (key, href) => {
-    if (!href) return;
-    const a = el("a", "social");
-    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", key);
-    a.innerHTML = icons[key];
-    socials.appendChild(a);
-  };
-  addSocial("instagram", contact0.instagram);
-  addSocial("tiktok", contact0.tiktok);
-  addSocial("telegram", contact0.telegram);
-  addSocial("whatsapp", contact0.whatsapp ? "https://wa.me/" + String(contact0.whatsapp).replace(/\D/g, "") : "");
+  ["instagram", "tiktok", "telegram", "whatsapp"].forEach((k) => { if (links[k]) socials.appendChild(iconLink(k, links[k], "social")); });
   const handle = $("heroHandle");
-  const ig = String(contact0.instagram || "").match(/instagram\.com\/([^/?#]+)/);
-  if (ig) { handle.textContent = "@" + ig[1]; handle.href = contact0.instagram; handle.target = "_blank"; handle.rel = "noopener"; }
-  else if (contact0.email) { handle.textContent = contact0.email; handle.href = "mailto:" + contact0.email; }
+  const ig = String(contact.instagram || "").match(/instagram\.com\/([^/?#]+)/);
+  if (ig) { handle.textContent = "@" + ig[1]; handle.href = contact.instagram; handle.target = "_blank"; handle.rel = "noopener"; }
+  else if (contact.email) { handle.textContent = contact.email; handle.href = "mailto:" + contact.email; }
 
-  // ticker (only if present on the page)
-  const ticker = $("ticker");
-  if (ticker) {
-    ticker.innerHTML = "";
-    const items = (c.ticker && c.ticker.length ? c.ticker : ["Reels", "Promo videos", "Social media"]);
-    for (let r = 0; r < 2; r++) items.forEach((t) => { ticker.appendChild(el("span", "", t)); ticker.appendChild(el("i", "", "●")); });
-  }
-
-  renderWorks(Array.isArray(c.works) ? c.works : []);
-
-  const services = $("servicesList");
-  services.innerHTML = "";
-  (c.services || []).forEach((s, i) => {
-    const a = el("article", "service");
-    a.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
-    a.appendChild(el("h3", "", s.title));
-    a.appendChild(el("p", "", s.text));
-    services.appendChild(a);
-  });
-  services.dataset.count = String((c.services || []).length);
-
-  const process = $("processList");
-  process.innerHTML = "";
-  (c.process || []).forEach((s) => {
-    const li = el("li");
-    li.appendChild(el("span", "", s.title));
-    li.appendChild(document.createTextNode(s.text || ""));
-    process.appendChild(li);
+  // FIND ME ONLINE
+  const online = $("onlineIcons");
+  online.innerHTML = "";
+  ["instagram", "tiktok", "youtube", "telegram", "linkedin", "whatsapp", "email"].forEach((k) => {
+    if (links[k]) online.appendChild(iconLink(k, links[k], "ring"));
   });
 
+  // BEHIND THE SCREEN
   const about = c.about || {};
-  setText("about-title", about.title);
+  if (about.title) {
+    $("about-title").textContent = "";
+    String(about.title).split("\n").forEach((line, i) => {
+      if (i) $("about-title").appendChild(document.createElement("br"));
+      $("about-title").appendChild(document.createTextNode(line));
+    });
+  }
   const aboutText = $("aboutText");
   aboutText.innerHTML = "";
   String(about.text || "").split(/\n\s*\n/).filter(Boolean).forEach((p) => aboutText.appendChild(el("p", "", p.trim())));
   if (about.photo) $("aboutPhoto").src = about.photo;
   setText("aboutLanguages", about.languages);
   setText("aboutBased", about.basedIn);
+  $("aboutLanguages").closest("li").hidden = !about.languages;
+  $("aboutBased").closest("li").hidden = !about.basedIn;
 
-  const contact = c.contact || {};
-  if (contact.heading) $("contact-title").innerHTML = rich(contact.heading);
-  const actions = $("contactActions");
-  actions.innerHTML = "";
-  const add = (href, label, primary) => {
-    const a = el("a", "btn " + (primary ? "btn-primary" : "btn-ghost"), label);
-    a.href = href;
-    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
-    actions.appendChild(a);
-  };
-  if (contact.whatsapp) add("https://wa.me/" + String(contact.whatsapp).replace(/\D/g, ""), "WhatsApp me", true);
-  if (contact.email) add("mailto:" + contact.email, contact.email, false);
-  if (contact.instagram) add(contact.instagram, "Instagram", false);
-  if (contact.tiktok) add(contact.tiktok, "TikTok", false);
-  if (contact.telegram) add(contact.telegram, "Telegram", false);
+  // WHAT I DO
+  const services = $("servicesList");
+  services.innerHTML = "";
+  (c.services || []).forEach((s) => {
+    const card = el("article", "service");
+    card.insertAdjacentHTML("beforeend", serviceIcon(s.title));
+    card.appendChild(el("h3", "", s.title));
+    if (s.text) card.appendChild(el("p", "", s.text));
+    services.appendChild(card);
+  });
+
+  // PROJECTS
+  renderWorks(Array.isArray(c.works) ? c.works : []);
+
+  // TOOLS
+  const tools = $("toolsList");
+  tools.innerHTML = "";
+  (c.tools || []).forEach((t) => tools.appendChild(el("li", String(t).length > 3 ? "long" : "", t)));
+  $("tools").hidden = !(c.tools || []).length;
+
+  // CONTACT
+  const ci = $("contactIcons");
+  ci.innerHTML = "";
+  ["instagram", "telegram", "email"].forEach((k) => { if (links[k]) ci.appendChild(iconLink(k, links[k], "")); });
+  const btn = $("contactBtn");
+  btn.href = links.whatsapp || links.email || "#";
+  if (/^https?:/.test(btn.href)) { btn.target = "_blank"; btn.rel = "noopener"; }
 }
 
 /* ---------------- giant name fits the screen width ---------------- */
@@ -154,7 +179,7 @@ window.addEventListener("resize", fitName);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
 fitName();
 
-/* ---------------- works grid ---------------- */
+/* ---------------- projects ---------------- */
 let allWorks = [];
 let activeFilter = "All";
 
@@ -164,9 +189,8 @@ function renderWorks(works) {
   filters.innerHTML = "";
   $("empty").hidden = works.length > 0;
   if (!works.length) { $("grid").innerHTML = ""; return; }
-
   const cats = [...new Set(works.map((w) => w.category).filter(Boolean))];
-  if (cats.length > 1) {
+  if (cats.length > 1 && works.length > 3) {
     ["All", ...cats].forEach((c) => {
       const b = el("button", "filter", c);
       b.type = "button";
@@ -185,13 +209,10 @@ function renderWorks(works) {
 function drawGrid() {
   const grid = $("grid");
   grid.innerHTML = "";
-  const gv = el("div", "grid-v");
-  const gh = el("div", "grid-h");
-  grid.append(gv, gh);
-
   allWorks.forEach((w) => {
     if (activeFilter !== "All" && w.category !== activeFilter) return;
-    const card = el("button", "card " + (w.orientation === "horizontal" ? "horizontal" : "vertical"));
+    const fig = el("figure", "project " + (w.orientation === "horizontal" ? "horizontal" : "vertical"));
+    const card = el("button", "card");
     card.type = "button";
     card.setAttribute("aria-label", "Play: " + (w.title || "video"));
 
@@ -207,9 +228,7 @@ function drawGrid() {
     } else {
       card.appendChild(el("div", "noimg"));
     }
-
-    // play a muted preview on hover (desktop)
-    if (w.type === "file") {
+    if (w.type === "file" && window.matchMedia("(hover: hover)").matches) {
       let preview;
       card.addEventListener("mouseenter", () => {
         if (!preview) {
@@ -222,23 +241,16 @@ function drawGrid() {
       });
       card.addEventListener("mouseleave", () => { if (preview) preview.pause(); card.classList.remove("previewing"); });
     }
-
     card.appendChild(el("span", "play"));
     if (w.duration) card.appendChild(el("span", "dur", fmtDur(w.duration)));
-    const meta = el("span", "meta");
-    if (w.category) meta.appendChild(el("span", "tag", w.category));
-    if (w.title) meta.appendChild(el("span", "title", w.title));
-    if (w.client) meta.appendChild(el("span", "client", w.client));
-    card.appendChild(meta);
-
     card.addEventListener("click", () => openPlayer(w));
-    (w.orientation === "horizontal" ? gh : gv).appendChild(card);
-  });
-}
 
-function fmtDur(sec) {
-  sec = Math.round(Number(sec) || 0);
-  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+    const cap = el("figcaption");
+    cap.appendChild(el("span", "title", w.title || ""));
+    if (w.category || w.client) cap.appendChild(el("span", "cat", [w.category, w.client].filter(Boolean).join(" · ")));
+    fig.append(card, cap);
+    grid.appendChild(fig);
+  });
 }
 
 /* ---------------- player ---------------- */
@@ -273,56 +285,57 @@ $("playerClose").addEventListener("click", closePlayer);
 player.addEventListener("click", (e) => { if (e.target === player) closePlayer(); });
 player.addEventListener("close", () => { frame.innerHTML = ""; });
 
-/* ---------------- page chrome ---------------- */
+/* ---------------- nav ---------------- */
 $("year").textContent = new Date().getFullYear();
 const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+const burger = $("burger");
+const navLinks = $("navLinks");
+burger.addEventListener("click", () => {
+  const open = !navLinks.classList.contains("open");
+  navLinks.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+});
+navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+  burger.setAttribute("aria-expanded", "false");
+}));
 
 function reveal() {
-  const targets = document.querySelectorAll(".section-head, .service, .process li, .about-photo, .about-text, .contact h2, .contact-actions, .empty, .card");
+  const targets = document.querySelectorAll(".online, .about-photo, .about-text, .block-head, .service, .project, .tools li, .contact");
   if (!("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   targets.forEach((t) => { if (!t.classList.contains("in")) { t.classList.add("reveal"); io.observe(t); } });
 }
-
-/* ---------------- load ---------------- */
-fetch("/api/content", { cache: "no-store" })
-  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((c) => {
-    render(c);
-    reveal();
-    window.__content = c;
-    window.dispatchEvent(new CustomEvent("content", { detail: c }));
-    buildTimeline();
-  })
-  .catch(() => { $("empty").hidden = false; reveal(); buildTimeline(); });
 
 /* ---------------- editing timeline (scroll progress) ---------------- */
 function buildTimeline() {
   const sections = [
     ["Intro", document.querySelector(".hero"), "#ff3b30"],
-    ["Work", $("work"), "#ffd23f"],
-    ["Services", $("services"), "#6aa0ff"],
-    ["Process", document.querySelector("#processList")?.closest("section"), "#3ecf8e"],
+    ["Online", $("online"), "#ff8a3d"],
     ["About", $("about"), "#c084fc"],
-    ["Contact", $("contact"), "#ff8a3d"],
-  ].filter((x) => x[1]);
+    ["Services", $("services"), "#6aa0ff"],
+    ["Work", $("work"), "#ffd23f"],
+    ["Tools", $("tools"), "#3ecf8e"],
+    ["Contact", $("contact"), "#ff5c8a"],
+  ].filter((x) => x[1] && !x[1].hidden);
   const clips = $("clips");
   const playhead = $("playhead");
   const timecode = $("timecode");
   const FPS = 25;
-  const TOTAL_SECONDS = 90; // the page "lasts" 1:30 on the timeline
+  const TOTAL_SECONDS = 90;
 
   function layout() {
     const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     clips.innerHTML = "";
     sections.forEach(([name, node, color], i) => {
-      const top = Math.min(docH, Math.max(0, node.offsetTop - window.innerHeight * 0.3));
-      const next = sections[i + 1] ? Math.min(docH, Math.max(0, sections[i + 1][1].offsetTop - window.innerHeight * 0.3)) : docH;
+      const top = Math.min(docH, Math.max(0, node.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3));
+      const nextNode = sections[i + 1] && sections[i + 1][1];
+      const next = nextNode ? Math.min(docH, Math.max(0, nextNode.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3)) : docH;
       const clip = el("button", "clip", name);
       clip.type = "button";
       clip.style.left = (top / docH) * 100 + "%";
@@ -346,3 +359,9 @@ function buildTimeline() {
   new ResizeObserver(layout).observe(document.body);
   layout();
 }
+
+/* ---------------- load ---------------- */
+fetch("/api/content", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then((c) => { render(c); reveal(); buildTimeline(); })
+  .catch(() => { $("empty").hidden = false; reveal(); buildTimeline(); });

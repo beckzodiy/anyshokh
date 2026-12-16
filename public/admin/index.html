@@ -80,21 +80,20 @@
         <button class="btn ghost small" type="button" data-add="services">+ Add service</button>
       </section>
 
-      <!-- PROCESS -->
+      <!-- TOOLS -->
       <section class="panel">
-        <h2>How we work</h2>
-        <div id="processList" class="list"></div>
-        <button class="btn ghost small" type="button" data-add="process">+ Add step</button>
+        <h2>Tools &amp; software</h2>
+        <label>Tools he uses <small>(comma separated, e.g. Pr, Ae, Ps, CapCut, Canva)</small><input id="toolsInput"></label>
       </section>
 
       <!-- ABOUT -->
       <section class="panel">
-        <h2>About</h2>
+        <h2>Behind the screen (About)</h2>
         <div class="photo-row">
           <img id="aboutPhoto" alt="Profile photo">
           <label class="btn ghost small">Change photo<input id="photoInput" type="file" accept="image/*" hidden></label>
         </div>
-        <label>Title<input data-bind="about.title"></label>
+        <label>Title <small>(new line = line break)</small><textarea data-bind="about.title" rows="2"></textarea></label>
         <label>Text <small>(empty line = new paragraph)</small><textarea data-bind="about.text" rows="6"></textarea></label>
         <label>Languages<input data-bind="about.languages"></label>
         <label>Based in<input data-bind="about.basedIn"></label>
@@ -103,12 +102,13 @@
       <!-- CONTACT -->
       <section class="panel">
         <h2>Contact</h2>
-        <label>Heading<textarea data-bind="contact.heading" rows="2"></textarea></label>
         <label>Email<input data-bind="contact.email" type="email"></label>
         <label>WhatsApp number <small>(with country code, e.g. 4541147171)</small><input data-bind="contact.whatsapp" inputmode="tel"></label>
         <label>Instagram link<input data-bind="contact.instagram" type="url" placeholder="https://instagram.com/…"></label>
         <label>TikTok link<input data-bind="contact.tiktok" type="url" placeholder="https://tiktok.com/@…"></label>
+        <label>YouTube link<input data-bind="contact.youtube" type="url" placeholder="https://youtube.com/@…"></label>
         <label>Telegram link<input data-bind="contact.telegram" type="url" placeholder="https://t.me/…"></label>
+        <label>LinkedIn link<input data-bind="contact.linkedin" type="url" placeholder="https://linkedin.com/in/…"></label>
       </section>
     </main>
 
