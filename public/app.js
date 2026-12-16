@@ -40,7 +40,8 @@ function thumbFor(w) {
 /* ---------------- render ---------------- */
 function render(c) {
   const hero = c.hero || {};
-  if (hero.bigText) $("heroBig").textContent = hero.bigText;
+  if (hero.bigText) $("heroBig").dataset.full = hero.bigText;
+  if (hero.bigTextMobile) $("heroBig").dataset.short = hero.bigTextMobile;
   setText("heroEyebrow", hero.eyebrow);
   setText("heroRight", hero.right);
   if (hero.portrait) $("heroPortrait").src = hero.portrait;
@@ -140,6 +141,9 @@ function fitName() {
   const name = $("heroBig");
   const box = name && name.closest(".hero");
   if (!name || !box) return;
+  const phone = window.matchMedia("(max-width: 860px)").matches;
+  const text = (phone ? name.dataset.short : name.dataset.full) || name.dataset.full || name.textContent;
+  if (name.textContent !== text) name.textContent = text;
   name.style.fontSize = "100px";
   const w = name.getBoundingClientRect().width || 1;
   name.style.fontSize = (100 * (box.clientWidth * 0.94) / w).toFixed(2) + "px";

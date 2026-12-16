@@ -3,6 +3,7 @@
 export const DEFAULT_CONTENT = {
   hero: {
     bigText: "SHOHRUH",
+    bigTextMobile: "SHOKH",
     eyebrow: "Video Editor · Videographer · SMM",
     right: "Based in Denmark · Available in Dubai",
     portrait: "/assets/hero-portrait.webp",
