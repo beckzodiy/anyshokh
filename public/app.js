@@ -264,12 +264,24 @@ const EASE = "cubic-bezier(.2, .8, .2, 1)";
 let sourceCard = null;
 let closing = false;
 
-// transform that makes the big frame sit exactly on top of the card
-function flipFrom(rect) {
+// Keyframe that makes the big frame look exactly like the card:
+// scale evenly (no stretching) until it covers the card, then crop the rest with clip-path.
+function cardPose(rect) {
   const f = frame.getBoundingClientRect();
-  const dx = rect.left - f.left, dy = rect.top - f.top;
-  const sx = rect.width / f.width, sy = rect.height / f.height;
-  return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+  const s = Math.max(rect.width / f.width, rect.height / f.height);
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  const fx = f.left + f.width / 2, fy = f.top + f.height / 2;
+  const visW = rect.width / s, visH = rect.height / s;           // card size in frame pixels
+  const insX = Math.max(0, (f.width - visW) / 2), insY = Math.max(0, (f.height - visH) / 2);
+  const r = 10 / s;
+  return {
+    transform: `translate(${cx - fx}px, ${cy - fy}px) scale(${s})`,
+    clipPath: `inset(${insY}px ${insX}px ${insY}px ${insX}px round ${r}px)`,
+  };
+}
+function fullPose() {
+  const r = parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0;
+  return { transform: "none", clipPath: `inset(0px 0px 0px 0px round ${r}px)` };
 }
 
 function openPlayer(w, card) {
@@ -318,36 +330,38 @@ function openPlayer(w, card) {
   }
 
   const D = 520;
-  frame.animate(
-    [{ transform: flipFrom(rect), borderRadius: "10px" }, { transform: "none", borderRadius: getComputedStyle(frame).borderRadius }],
-    { duration: D, easing: EASE }
-  );
+  if (node.tagName === "VIDEO") node.controls = false;   // controls appear after it lands
+  const grow = frame.animate([cardPose(rect), fullPose()], { duration: D, easing: EASE });
   shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.8, easing: "ease-out" });
   [caption, closeBtn].forEach((n) => n.animate(
     [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
     { duration: 300, delay: D * 0.7, easing: "ease-out", fill: "backwards" }
   ));
   if (sourceCard) sourceCard.style.visibility = "hidden"; // the card "lifts out" of the grid
-  setTimeout(() => {
+  grow.onfinish = () => {
     if (ghost) {
       ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: "ease-out" }).onfinish = () => ghost.remove();
     }
+    if (node.tagName === "VIDEO") node.controls = true;
     startVideo();
-  }, D);
+  };
 }
 
 function closePlayer() {
   if (closing || !player.open) return;
   closing = true;
   const media = frame.querySelector("video");
-  if (media) media.pause();
+  if (media) { media.pause(); media.controls = false; }
   const iframe = frame.querySelector("iframe");
   if (iframe) iframe.style.visibility = "hidden";
 
   const finish = () => {
     frame.innerHTML = "";
     if (sourceCard) sourceCard.style.visibility = "";
+    const y = window.scrollY;
     player.close();
+    window.scrollTo(0, y);                                   // no page jump after closing
+    if (sourceCard) sourceCard.focus({ preventScroll: true });
     closing = false;
   };
   const rect = sourceCard && sourceCard.getBoundingClientRect();
@@ -364,10 +378,7 @@ function closePlayer() {
   const D = 440;
   [caption, closeBtn].forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }));
   shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D, easing: "ease-in", fill: "forwards" });
-  const anim = frame.animate(
-    [{ transform: "none" }, { transform: flipFrom(rect), borderRadius: "10px" }],
-    { duration: D, easing: EASE, fill: "forwards" }
-  );
+  const anim = frame.animate([fullPose(), cardPose(rect)], { duration: D, easing: EASE, fill: "forwards" });
   anim.onfinish = () => {
     finish();
     anim.cancel();

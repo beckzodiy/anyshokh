@@ -374,12 +374,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .player-frame {
   position: relative; overflow: hidden; background: #000; border-radius: 14px;
   box-shadow: 0 40px 120px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255,255,255,.06);
-  will-change: transform;
+  will-change: transform, clip-path;
 }
 .player-frame.horizontal { width: min(94vw, calc(84vh * 16 / 9), 1600px); aspect-ratio: 16 / 9; }
 .player-frame.vertical { height: min(86vh, calc(92vw * 16 / 9)); aspect-ratio: 9 / 16; }
 .player-frame iframe, .player-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
 .player-frame .ghost { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none; }
+.card:focus:not(:focus-visible) { outline: none; }
 .player-caption { margin: 0; color: #cfcdc8; font-size: 15px; text-align: center; }
 .player-close {
   position: fixed; top: 18px; right: 18px; z-index: 3; width: 44px; height: 44px; border-radius: 50%;
