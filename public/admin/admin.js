@@ -165,7 +165,7 @@ function videoInfo(file) {
       finished = true;
       const orientation = v.videoWidth > v.videoHeight ? "horizontal" : "vertical";
       URL.revokeObjectURL(url);
-      resolve({ thumb: blob, orientation });
+      resolve({ thumb: blob, orientation, duration: isFinite(v.duration) ? Math.round(v.duration) : 0 });
     };
     v.addEventListener("loadedmetadata", () => {
       v.currentTime = Math.min(1, (v.duration || 2) / 3);
@@ -218,7 +218,7 @@ async function addVideoFile(file) {
       thumb = await uploadFile(t);
     }
     const title = (file.name || "New video").replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
-    content.works.unshift({ id: crypto.randomUUID(), title, client: "", category: "", type: "file", src, thumb, orientation: info.orientation });
+    content.works.unshift({ id: crypto.randomUUID(), title, client: "", category: "", type: "file", src, thumb, orientation: info.orientation, duration: info.duration || 0 });
     renderWorks();
     setDirty(true, "Video uploaded — add a title, then Save");
     row.done();

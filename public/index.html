@@ -21,6 +21,7 @@
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <header class="nav" id="top">
     <a class="logo" href="#top" aria-label="ANYSHOKH home"><span class="rec" aria-hidden="true"></span>ANYSHOKH</a>
@@ -66,6 +67,9 @@
         <p>Want to see examples right now? <a href="#contact">Message me</a> and I'll send them.</p>
       </div>
     </section>
+
+    <!-- 3D FILM STRIP -->
+    <div class="filmstrip" aria-hidden="true"><canvas id="filmstrip"></canvas></div>
 
     <!-- SERVICES -->
     <section class="section" id="services" aria-labelledby="services-title">
@@ -114,6 +118,15 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
+  <nav class="timeline" id="timeline" aria-label="Page timeline">
+    <span class="tc" id="timecode">00:00:00:00</span>
+    <div class="track-wrap" id="trackWrap">
+      <div class="ruler" aria-hidden="true"></div>
+      <div class="clips" id="clips"></div>
+      <div class="playhead" id="playhead" aria-hidden="true"></div>
+    </div>
+  </nav>
+
   <dialog class="player" id="player" aria-label="Video player">
     <button class="player-close" id="playerClose" aria-label="Close video">✕</button>
     <div class="player-frame" id="playerFrame"></div>
@@ -122,5 +135,6 @@
 
   <script type="module" src="/app.js"></script>
   <script type="module" src="/camera3d.js"></script>
+  <script type="module" src="/filmstrip.js"></script>
 </body>
 </html>

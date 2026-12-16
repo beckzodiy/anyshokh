@@ -175,6 +175,7 @@ function drawGrid() {
     }
 
     card.appendChild(el("span", "play"));
+    if (w.duration) card.appendChild(el("span", "dur", fmtDur(w.duration)));
     const meta = el("span", "meta");
     if (w.category) meta.appendChild(el("span", "tag", w.category));
     if (w.title) meta.appendChild(el("span", "title", w.title));
@@ -184,6 +185,11 @@ function drawGrid() {
     card.addEventListener("click", () => openPlayer(w));
     (w.orientation === "horizontal" ? gh : gv).appendChild(card);
   });
+}
+
+function fmtDur(sec) {
+  sec = Math.round(Number(sec) || 0);
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
 }
 
 /* ---------------- player ---------------- */
@@ -237,5 +243,57 @@ function reveal() {
 /* ---------------- load ---------------- */
 fetch("/api/content", { cache: "no-store" })
   .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-  .then((c) => { render(c); reveal(); })
-  .catch(() => { $("empty").hidden = false; reveal(); });
+  .then((c) => {
+    render(c);
+    reveal();
+    window.__content = c;
+    window.dispatchEvent(new CustomEvent("content", { detail: c }));
+    buildTimeline();
+  })
+  .catch(() => { $("empty").hidden = false; reveal(); buildTimeline(); });
+
+/* ---------------- editing timeline (scroll progress) ---------------- */
+function buildTimeline() {
+  const sections = [
+    ["Intro", document.querySelector(".hero"), "#ff3b30"],
+    ["Work", $("work"), "#ffd23f"],
+    ["Services", $("services"), "#6aa0ff"],
+    ["Process", document.querySelector("#processList")?.closest("section"), "#3ecf8e"],
+    ["About", $("about"), "#c084fc"],
+    ["Contact", $("contact"), "#ff8a3d"],
+  ].filter((x) => x[1]);
+  const clips = $("clips");
+  const playhead = $("playhead");
+  const timecode = $("timecode");
+  const FPS = 25;
+  const TOTAL_SECONDS = 90; // the page "lasts" 1:30 on the timeline
+
+  function layout() {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    clips.innerHTML = "";
+    sections.forEach(([name, node, color], i) => {
+      const top = Math.min(docH, Math.max(0, node.offsetTop - window.innerHeight * 0.3));
+      const next = sections[i + 1] ? Math.min(docH, Math.max(0, sections[i + 1][1].offsetTop - window.innerHeight * 0.3)) : docH;
+      const clip = el("button", "clip", name);
+      clip.type = "button";
+      clip.style.left = (top / docH) * 100 + "%";
+      clip.style.width = Math.max(0, ((next - top) / docH) * 100) + "%";
+      clip.style.setProperty("--c", color);
+      clip.addEventListener("click", () => node.scrollIntoView({ behavior: "smooth" }));
+      clips.appendChild(clip);
+    });
+    update();
+  }
+  function update() {
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / docH));
+    playhead.style.left = p * 100 + "%";
+    const frames = Math.round(p * TOTAL_SECONDS * FPS);
+    const f = frames % FPS, s = Math.floor(frames / FPS) % 60, m = Math.floor(frames / FPS / 60);
+    timecode.textContent = `00:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", layout);
+  new ResizeObserver(layout).observe(document.body);
+  layout();
+}
