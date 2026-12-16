@@ -12,11 +12,12 @@
   <meta property="og:image" content="https://anyshokh.com/assets/shohruh.jpg">
   <meta name="theme-color" content="#0b0b0d">
   <link rel="canonical" href="https://anyshokh.com/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
@@ -36,24 +37,20 @@
     <section class="hero" aria-labelledby="hero-title">
       <video class="hero-reel" id="heroReel" muted loop playsinline autoplay hidden></video>
       <div class="hero-shade" aria-hidden="true"></div>
+      <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
       <div class="grain" aria-hidden="true"></div>
 
       <div class="hero-inner">
-        <p class="eyebrow"><span class="rec" aria-hidden="true"></span> Video editor · Videographer · SMM</p>
+        <p class="eyebrow"><span class="rec" aria-hidden="true"></span> <span id="heroEyebrow">Video editor · Videographer · SMM</span></p>
         <h1 id="hero-title">Videos that<br><span class="outline">stop the</span> scroll.</h1>
-        <p class="lead">I'm Shohruh. I shoot and edit videos and run social media for restaurants, cafés and small businesses.</p>
+        <p class="lead" id="heroLead">I'm Shohruh. I shoot and edit videos and run social media for restaurants, cafés and small businesses.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#work">Watch my work</a>
           <a class="btn btn-ghost" href="#contact">Start a project</a>
         </div>
       </div>
 
-      <div class="hero-strip" aria-hidden="true">
-        <div class="track">
-          <span>Reels</span><i>●</i><span>Promo videos</span><i>●</i><span>Food &amp; venues</span><i>●</i><span>Social media</span><i>●</i><span>Targeted ads</span><i>●</i>
-          <span>Reels</span><i>●</i><span>Promo videos</span><i>●</i><span>Food &amp; venues</span><i>●</i><span>Social media</span><i>●</i><span>Targeted ads</span><i>●</i>
-        </div>
-      </div>
+      <div class="hero-strip" aria-hidden="true"><div class="track" id="ticker"></div></div>
     </section>
 
     <!-- WORK -->
@@ -76,62 +73,30 @@
         <p class="kicker">02 — Services</p>
         <h2 id="services-title">What I do</h2>
       </div>
-      <div class="services">
-        <article class="service">
-          <span class="num">01</span>
-          <h3>Video shooting</h3>
-          <p>On-location shooting of food, venues, products and people, planned around what you want to sell.</p>
-        </article>
-        <article class="service">
-          <span class="num">02</span>
-          <h3>Video editing</h3>
-          <p>Cuts, pacing, color, music and captions that keep people watching to the end.</p>
-        </article>
-        <article class="service">
-          <span class="num">03</span>
-          <h3>Reels &amp; short-form</h3>
-          <p>Vertical videos made for Instagram, TikTok and Shorts, with a hook in the first seconds.</p>
-        </article>
-        <article class="service">
-          <span class="num">04</span>
-          <h3>Social media (SMM)</h3>
-          <p>Content planning, posting and page management, so your page stays active and on-brand.</p>
-        </article>
-        <article class="service">
-          <span class="num">05</span>
-          <h3>Targeted ads</h3>
-          <p>Paid campaigns on Instagram and Facebook aimed at the customers you actually want.</p>
-        </article>
-      </div>
+      <div class="services" id="servicesList"></div>
     </section>
 
     <!-- PROCESS -->
-    <section class="section process-wrap" aria-labelledby="process-title">
+    <section class="section" aria-labelledby="process-title">
       <div class="section-head">
         <p class="kicker">03 — Process</p>
         <h2 id="process-title">How we work</h2>
       </div>
-      <ol class="process">
-        <li><span>Brief</span>We agree on the goal, the audience and the deadline.</li>
-        <li><span>Shoot</span>I film on location or work with the footage you have.</li>
-        <li><span>Edit</span>You get a first cut and one round of changes.</li>
-        <li><span>Publish</span>Ready-to-post files, or I post and promote them for you.</li>
-      </ol>
+      <ol class="process" id="processList"></ol>
     </section>
 
     <!-- ABOUT -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <figure class="about-photo">
-        <img src="assets/shohruh.jpg" alt="Portrait of Shohruhbek Kodirov" width="284" height="378" loading="lazy">
+        <img id="aboutPhoto" src="/assets/shohruh.jpg" alt="Portrait of Shohruhbek Kodirov" loading="lazy">
       </figure>
       <div class="about-text">
         <p class="kicker">04 — About</p>
         <h2 id="about-title">Hi, I'm Shohruh.</h2>
-        <p>I'm a video editor, videographer and social media marketer from Uzbekistan, now based in Denmark. I've made videos and run social media for small businesses in Uzbekistan.</p>
-        <p>I've also spent over three years working in restaurants, so I know hospitality from the inside. That's why food and venue content is my favorite to make.</p>
+        <div id="aboutText"></div>
         <ul class="facts">
-          <li><strong>Languages</strong>Uzbek · English · Russian · Turkish · Korean</li>
-          <li><strong>Based in</strong>Denmark · available for Dubai and remote work</li>
+          <li><strong>Languages</strong><span id="aboutLanguages"></span></li>
+          <li><strong>Based in</strong><span id="aboutBased"></span></li>
         </ul>
       </div>
     </section>
@@ -155,7 +120,7 @@
     <p class="player-caption" id="playerCaption"></p>
   </dialog>
 
-  <script src="site-config.js"></script>
-  <script src="script.js"></script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/camera3d.js"></script>
 </body>
 </html>

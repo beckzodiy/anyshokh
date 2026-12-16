@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — anyshokh.com</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <main class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm">
+      <p class="brand"><span class="rec"></span> ANYSHOKH</p>
+      <h1>Admin</h1>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Log in</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- EDITOR -->
+  <div id="editorView" hidden>
+    <header class="top">
+      <p class="brand"><span class="rec"></span> ANYSHOKH <span class="muted">admin</span></p>
+      <div class="top-actions">
+        <a class="btn ghost small" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="btn ghost small" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="editor">
+      <!-- VIDEOS -->
+      <section class="panel" open>
+        <h2>Videos</h2>
+        <p class="hint">Upload videos straight from your phone or computer. The first frame becomes the cover automatically; you can change it. Drag order with ↑ ↓.</p>
+        <div class="add-row">
+          <label class="btn primary">
+            + Upload video
+            <input id="videoInput" type="file" accept="video/*" multiple hidden>
+          </label>
+          <div class="link-add">
+            <input id="linkInput" type="url" placeholder="…or paste a YouTube / Vimeo link">
+            <button class="btn ghost" id="linkBtn" type="button">Add link</button>
+          </div>
+        </div>
+        <div id="uploads"></div>
+        <div id="worksList" class="works"></div>
+        <p class="hint empty" id="worksEmpty">No videos yet.</p>
+      </section>
+
+      <!-- HERO -->
+      <section class="panel">
+        <h2>Top of the page</h2>
+        <label>Small line above the title<input data-bind="hero.eyebrow"></label>
+        <label>Big title
+          <textarea data-bind="hero.title" rows="3"></textarea>
+          <small>New line = line break. Put words between *stars* to make them outlined.</small>
+        </label>
+        <label>Text under the title<textarea data-bind="hero.lead" rows="3"></textarea></label>
+        <label>Moving words strip <small>(comma separated)</small><input id="tickerInput"></label>
+        <div class="media-field">
+          <span class="label">Background showreel <small>(optional, short muted video)</small></span>
+          <div class="media-row">
+            <span id="showreelName" class="muted">None</span>
+            <label class="btn ghost small">Upload<input id="showreelInput" type="file" accept="video/*" hidden></label>
+            <button class="btn ghost small" id="showreelRemove" type="button">Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="panel">
+        <h2>Services</h2>
+        <div id="servicesList" class="list"></div>
+        <button class="btn ghost small" type="button" data-add="services">+ Add service</button>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="panel">
+        <h2>How we work</h2>
+        <div id="processList" class="list"></div>
+        <button class="btn ghost small" type="button" data-add="process">+ Add step</button>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="panel">
+        <h2>About</h2>
+        <div class="photo-row">
+          <img id="aboutPhoto" alt="Profile photo">
+          <label class="btn ghost small">Change photo<input id="photoInput" type="file" accept="image/*" hidden></label>
+        </div>
+        <label>Title<input data-bind="about.title"></label>
+        <label>Text <small>(empty line = new paragraph)</small><textarea data-bind="about.text" rows="6"></textarea></label>
+        <label>Languages<input data-bind="about.languages"></label>
+        <label>Based in<input data-bind="about.basedIn"></label>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="panel">
+        <h2>Contact</h2>
+        <label>Heading<textarea data-bind="contact.heading" rows="2"></textarea></label>
+        <label>Email<input data-bind="contact.email" type="email"></label>
+        <label>WhatsApp number <small>(with country code, e.g. 4541147171)</small><input data-bind="contact.whatsapp" inputmode="tel"></label>
+        <label>Instagram link<input data-bind="contact.instagram" type="url" placeholder="https://instagram.com/…"></label>
+        <label>TikTok link<input data-bind="contact.tiktok" type="url" placeholder="https://tiktok.com/@…"></label>
+        <label>Telegram link<input data-bind="contact.telegram" type="url" placeholder="https://t.me/…"></label>
+      </section>
+    </main>
+
+    <div class="savebar" id="savebar">
+      <span id="saveMsg">All changes saved</span>
+      <button class="btn primary" id="saveBtn" type="button" disabled>Save</button>
+    </div>
+  </div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

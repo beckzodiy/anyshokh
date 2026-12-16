@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anyshokh",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "anyshokh-media" }
+  ],
+  "routes": [
+    { "pattern": "anyshokh.com", "custom_domain": true },
+    { "pattern": "www.anyshokh.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
