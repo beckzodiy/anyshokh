@@ -126,9 +126,12 @@
   </nav>
 
   <dialog class="player" id="player" aria-label="Video player">
+    <div class="player-shade" id="playerShade"></div>
+    <div class="player-stage">
+      <div class="player-frame" id="playerFrame"></div>
+      <p class="player-caption" id="playerCaption"></p>
+    </div>
     <button class="player-close" id="playerClose" aria-label="Close video">✕</button>
-    <div class="player-frame" id="playerFrame"></div>
-    <p class="player-caption" id="playerCaption"></p>
   </dialog>
 
   <script type="module" src="/app.js"></script>

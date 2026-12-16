@@ -243,7 +243,7 @@ function drawGrid() {
     }
     card.appendChild(el("span", "play"));
     if (w.duration) card.appendChild(el("span", "dur", fmtDur(w.duration)));
-    card.addEventListener("click", () => openPlayer(w));
+    card.addEventListener("click", () => openPlayer(w, card));
 
     const cap = el("figcaption");
     cap.appendChild(el("span", "title", w.title || ""));
@@ -253,13 +253,31 @@ function drawGrid() {
   });
 }
 
-/* ---------------- player ---------------- */
+/* ---------------- player (grows out of the card) ---------------- */
 const player = $("player");
 const frame = $("playerFrame");
+const shade = $("playerShade");
+const caption = $("playerCaption");
+const closeBtn = $("playerClose");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE = "cubic-bezier(.2, .8, .2, 1)";
+let sourceCard = null;
+let closing = false;
 
-function openPlayer(w) {
+// transform that makes the big frame sit exactly on top of the card
+function flipFrom(rect) {
+  const f = frame.getBoundingClientRect();
+  const dx = rect.left - f.left, dy = rect.top - f.top;
+  const sx = rect.width / f.width, sy = rect.height / f.height;
+  return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+}
+
+function openPlayer(w, card) {
+  sourceCard = card || null;
+  closing = false;
   frame.innerHTML = "";
   frame.className = "player-frame " + (w.orientation === "horizontal" ? "horizontal" : "vertical");
+
   let node;
   if (w.type === "youtube") {
     node = el("iframe");
@@ -269,7 +287,9 @@ function openPlayer(w) {
     node.src = `https://player.vimeo.com/video/${vimeoId(w.src)}?autoplay=1`;
   } else {
     node = el("video");
-    node.src = w.src; node.controls = true; node.autoplay = true; node.playsInline = true;
+    node.src = w.src; node.controls = true; node.playsInline = true;
+    const t = thumbFor(w);
+    if (t) node.poster = t;
   }
   if (node.tagName === "IFRAME") {
     node.allow = "autoplay; fullscreen; picture-in-picture";
@@ -277,13 +297,88 @@ function openPlayer(w) {
     node.title = w.title || "Video";
   }
   frame.appendChild(node);
-  $("playerCaption").textContent = [w.title, w.client].filter(Boolean).join(" — ");
+
+  // the card's picture rides along while the frame grows, then fades out
+  const thumb = thumbFor(w);
+  let ghost = null;
+  if (thumb) {
+    ghost = el("img", "ghost");
+    ghost.src = thumb; ghost.alt = "";
+    frame.appendChild(ghost);
+  }
+  caption.textContent = [w.title, w.client].filter(Boolean).join(" — ");
   player.showModal();
+
+  const startVideo = () => { if (node.tagName === "VIDEO") node.play().catch(() => {}); };
+  const rect = sourceCard && sourceCard.getBoundingClientRect();
+  if (reduceMotion || !rect || !rect.width) {
+    if (ghost) ghost.remove();
+    startVideo();
+    return;
+  }
+
+  const D = 520;
+  frame.animate(
+    [{ transform: flipFrom(rect), borderRadius: "10px" }, { transform: "none", borderRadius: getComputedStyle(frame).borderRadius }],
+    { duration: D, easing: EASE }
+  );
+  shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.8, easing: "ease-out" });
+  [caption, closeBtn].forEach((n) => n.animate(
+    [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+    { duration: 300, delay: D * 0.7, easing: "ease-out", fill: "backwards" }
+  ));
+  if (sourceCard) sourceCard.style.visibility = "hidden"; // the card "lifts out" of the grid
+  setTimeout(() => {
+    if (ghost) {
+      ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: "ease-out" }).onfinish = () => ghost.remove();
+    }
+    startVideo();
+  }, D);
 }
-function closePlayer() { frame.innerHTML = ""; player.close(); }
-$("playerClose").addEventListener("click", closePlayer);
-player.addEventListener("click", (e) => { if (e.target === player) closePlayer(); });
-player.addEventListener("close", () => { frame.innerHTML = ""; });
+
+function closePlayer() {
+  if (closing || !player.open) return;
+  closing = true;
+  const media = frame.querySelector("video");
+  if (media) media.pause();
+  const iframe = frame.querySelector("iframe");
+  if (iframe) iframe.style.visibility = "hidden";
+
+  const finish = () => {
+    frame.innerHTML = "";
+    if (sourceCard) sourceCard.style.visibility = "";
+    player.close();
+    closing = false;
+  };
+  const rect = sourceCard && sourceCard.getBoundingClientRect();
+  if (reduceMotion || !rect || !rect.width) { finish(); return; }
+
+  // put the card picture back on top so it shrinks home looking like the card
+  const img = sourceCard.querySelector("img");
+  if (img) {
+    const ghost = el("img", "ghost");
+    ghost.src = img.currentSrc || img.src; ghost.alt = "";
+    frame.appendChild(ghost);
+    ghost.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: "forwards" });
+  }
+  const D = 440;
+  [caption, closeBtn].forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }));
+  shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D, easing: "ease-in", fill: "forwards" });
+  const anim = frame.animate(
+    [{ transform: "none" }, { transform: flipFrom(rect), borderRadius: "10px" }],
+    { duration: D, easing: EASE, fill: "forwards" }
+  );
+  anim.onfinish = () => {
+    finish();
+    anim.cancel();
+    shade.getAnimations().forEach((a) => a.cancel());
+    [caption, closeBtn].forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
+  };
+}
+
+closeBtn.addEventListener("click", closePlayer);
+shade.addEventListener("click", closePlayer);
+player.addEventListener("cancel", (e) => { e.preventDefault(); closePlayer(); }); // Esc key
 
 /* ---------------- nav ---------------- */
 $("year").textContent = new Date().getFullYear();
