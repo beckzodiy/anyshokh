@@ -72,7 +72,10 @@ async function readContent(env) {
     const obj = await env.MEDIA.get(CONTENT_KEY);
     if (obj) {
       try {
-        return { ...DEFAULT_CONTENT, ...(await obj.json()) };
+        const saved = await obj.json();
+        const merged = { ...DEFAULT_CONTENT, ...saved };
+        for (const k of ["hero", "about", "contact"]) merged[k] = { ...DEFAULT_CONTENT[k], ...(saved[k] || {}) };
+        return merged;
       } catch (_) { /* fall back to defaults */ }
     }
   }

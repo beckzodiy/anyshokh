@@ -35,23 +35,21 @@
 
   <main>
     <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-name">
       <video class="hero-reel" id="heroReel" muted loop playsinline autoplay hidden></video>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
+      <div class="hero-spot" aria-hidden="true"></div>
+      <h1 class="hero-name" id="hero-name"><span id="heroBig">SHOHRUH</span><span class="sr-only"> — Shohruhbek Kodirov, video editor, videographer and SMM</span></h1>
+      <img class="hero-person" id="heroPortrait" src="/assets/hero-portrait.webp" alt="Shohruhbek Kodirov" fetchpriority="high">
       <div class="grain" aria-hidden="true"></div>
 
-      <div class="hero-inner">
-        <p class="eyebrow"><span class="rec" aria-hidden="true"></span> <span id="heroEyebrow">Video editor · Videographer · SMM</span></p>
-        <h1 id="hero-title">Videos that<br><span class="outline">stop the</span> scroll.</h1>
-        <p class="lead" id="heroLead">I'm Shohruh. I shoot and edit videos and run social media for restaurants, cafés and small businesses.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Watch my work</a>
-          <a class="btn btn-ghost" href="#contact">Start a project</a>
-        </div>
-      </div>
+      <p class="hero-side hero-left" id="heroEyebrow">Video Editor · Videographer · SMM</p>
+      <p class="hero-side hero-right" id="heroRight">Based in Denmark · Available in Dubai</p>
 
-      <div class="hero-strip" aria-hidden="true"><div class="track" id="ticker"></div></div>
+      <div class="hero-bottom">
+        <div class="hero-socials" id="heroSocials"></div>
+        <a class="hero-cta" href="#work">Watch my work <span aria-hidden="true">↓</span></a>
+        <a class="hero-handle" id="heroHandle" href="#contact"></a>
+      </div>
     </section>
 
     <!-- WORK -->
@@ -134,7 +132,6 @@
   </dialog>
 
   <script type="module" src="/app.js"></script>
-  <script type="module" src="/camera3d.js"></script>
   <script type="module" src="/filmstrip.js"></script>
 </body>
 </html>

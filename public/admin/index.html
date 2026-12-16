@@ -54,13 +54,14 @@
       <!-- HERO -->
       <section class="panel">
         <h2>Top of the page</h2>
-        <label>Small line above the title<input data-bind="hero.eyebrow"></label>
-        <label>Big title
-          <textarea data-bind="hero.title" rows="3"></textarea>
-          <small>New line = line break. Put words between *stars* to make them outlined.</small>
-        </label>
-        <label>Text under the title<textarea data-bind="hero.lead" rows="3"></textarea></label>
-        <label>Moving words strip <small>(comma separated)</small><input id="tickerInput"></label>
+        <div class="photo-row">
+          <img id="portraitPreview" alt="Portrait" style="background:#222">
+          <label class="btn ghost small">Change portrait<input id="portraitInput" type="file" accept="image/png,image/webp" hidden></label>
+        </div>
+        <p class="hint">Use a PNG with a transparent background (person cut out), so the big name shows behind him.</p>
+        <label>Big name behind the photo<input data-bind="hero.bigText"></label>
+        <label>Text on the left<input data-bind="hero.eyebrow"></label>
+        <label>Text on the right<input data-bind="hero.right"></label>
         <div class="media-field">
           <span class="label">Background showreel <small>(optional, short muted video)</small></span>
           <div class="media-row">

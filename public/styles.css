@@ -104,17 +104,6 @@ img, video, iframe { display: block; max-width: 100%; }
 }
 .hero-inner { position: relative; max-width: min(1100px, 54vw); }
 
-/* 3D camera */
-.hero-3d {
-  position: absolute; top: 0; right: 0; width: 60%; height: 100%;
-  opacity: 0; transition: opacity 1.2s ease; pointer-events: none;
-}
-.hero-3d.ready { opacity: 1; }
-@media (max-width: 860px) {
-  .hero { padding-top: calc(36svh + 70px); justify-content: flex-start; }
-  .hero-3d { top: 60px; width: 100%; height: 38svh; }
-  .hero-inner { max-width: none; }
-}
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   margin: 0 0 22px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
@@ -463,4 +452,83 @@ body { padding-bottom: 46px; }
   .service, .process li, .empty { background: rgba(28, 28, 34, .82); }
   .card .meta { background: rgba(12, 12, 15, .78); }
   .filmstrip { height: 230px; }
+}
+
+/* =====================================================
+   PORTRAIT HERO (giant name behind the person)
+   ===================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero {
+  position: relative; min-height: 100svh; height: 100svh; max-height: 1100px; overflow: hidden;
+  display: block; padding: 0; background: #050506; isolation: isolate;
+}
+.hero-spot {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 50% 62%, rgba(255,255,255,.22), rgba(255,255,255,.06) 55%, transparent 75%),
+    radial-gradient(70% 50% at 50% 100%, rgba(255,255,255,.07), transparent 70%);
+}
+.hero-name {
+  position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); z-index: 1; margin: 0;
+  font-family: var(--display); font-weight: 400; line-height: .8; letter-spacing: .005em;
+  text-transform: uppercase; white-space: nowrap; color: #f4f4f4;
+  text-shadow: 0 0 28px rgba(255,255,255,.35), 0 0 80px rgba(255,255,255,.15);
+  user-select: none;
+}
+.hero-name #heroBig { display: inline-block; }
+.hero-person {
+  position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: 86%; width: auto; max-width: none;
+  filter: grayscale(1) contrast(1.05);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 4%); } }
+.hero-reel { z-index: 0; opacity: .25; filter: grayscale(1); }
+.hero .grain { z-index: 3; }
+
+.hero-side {
+  position: absolute; z-index: 3; top: var(--nb, 68%); margin: 0;
+  font-size: clamp(14px, 1.35vw, 20px); font-weight: 600; color: #f2f2f2; letter-spacing: .01em;
+  text-shadow: 0 2px 16px rgba(0,0,0,.8);
+}
+.hero-left { left: var(--pad); }
+.hero-right { right: var(--pad); text-align: right; }
+
+.hero-bottom {
+  position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: clamp(70px, 9vh, 110px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.hero-socials { display: flex; gap: 10px; min-width: 120px; }
+.social {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); color: #fff;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, color .2s;
+}
+.social svg { width: 18px; height: 18px; }
+.social:hover { background: #fff; color: #000; }
+.hero-cta {
+  padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px;
+  color: #000; background: #f4f4f4; box-shadow: 0 0 30px rgba(255,255,255,.25);
+}
+.hero-cta:hover { background: var(--accent); }
+.hero-handle {
+  min-width: 120px; text-align: right; text-decoration: none; font-weight: 600; font-size: 15px; color: #f2f2f2;
+  text-shadow: 0 2px 16px rgba(0,0,0,.8);
+}
+.hero-handle:hover { text-decoration: underline; }
+
+/* nav sits on black like the reference */
+.nav:not(.scrolled) { background: transparent; }
+
+@media (max-width: 860px) {
+  .hero { height: 92svh; min-height: 560px; }
+  .hero-name { top: 40%; }
+  .hero-person { height: 74%; }
+  .hero-side { top: auto; bottom: calc(clamp(70px, 9vh, 110px) + 64px); font-size: 13px; max-width: 46%; }
+  .hero-bottom { bottom: 64px; }
+  .hero-cta { display: none; }
+  .hero-handle { font-size: 13px; min-width: 0; }
+  .social { width: 34px; height: 34px; }
 }

@@ -2,9 +2,10 @@
 // which replaces this as soon as Shohruh clicks Save for the first time.
 export const DEFAULT_CONTENT = {
   hero: {
-    eyebrow: "Video editor · Videographer · SMM",
-    title: "Videos that\n*stop the* scroll.",
-    lead: "I'm Shohruh. I shoot and edit videos and run social media for restaurants, cafés and small businesses.",
+    bigText: "SHOHRUH",
+    eyebrow: "Video Editor · Videographer · SMM",
+    right: "Based in Denmark · Available in Dubai",
+    portrait: "/assets/hero-portrait.webp",
   },
   ticker: ["Reels", "Promo videos", "Food & venues", "Social media", "Targeted ads"],
   services: [

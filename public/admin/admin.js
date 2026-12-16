@@ -373,14 +373,23 @@ function setPath(obj, path, value) {
 document.querySelectorAll("[data-bind]").forEach((input) => {
   input.addEventListener("input", () => { setPath(content, input.dataset.bind, input.value); setDirty(true); });
 });
-$("tickerInput").addEventListener("input", (e) => {
-  content.ticker = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
-  setDirty(true);
+$("portraitInput").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  const pr = progressRow("Uploading portrait…");
+  try {
+    const url = await uploadFile(f, (p) => pr.set(p));
+    forget(content.hero.portrait);
+    content.hero.portrait = url;
+    $("portraitPreview").src = url;
+    setDirty(true); pr.done();
+  } catch (err) { pr.fail(err.message); }
 });
 
 function renderAll() {
   document.querySelectorAll("[data-bind]").forEach((input) => { input.value = getPath(content, input.dataset.bind) || ""; });
-  $("tickerInput").value = (content.ticker || []).join(", ");
+  $("portraitPreview").src = content.hero.portrait || "/assets/hero-portrait.webp";
   renderWorks();
   renderList("services");
   renderList("process");

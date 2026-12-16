@@ -40,9 +40,11 @@ function thumbFor(w) {
 /* ---------------- render ---------------- */
 function render(c) {
   const hero = c.hero || {};
+  if (hero.bigText) $("heroBig").textContent = hero.bigText;
   setText("heroEyebrow", hero.eyebrow);
-  if (hero.title) $("hero-title").innerHTML = rich(hero.title);
-  setText("heroLead", hero.lead);
+  setText("heroRight", hero.right);
+  if (hero.portrait) $("heroPortrait").src = hero.portrait;
+  fitName();
 
   if (c.showreel) {
     const reel = $("heroReel");
@@ -51,11 +53,39 @@ function render(c) {
     document.body.classList.add("has-reel");
   }
 
-  // ticker (doubled so the loop is seamless)
+  // round social icons bottom-left, handle bottom-right
+  const contact0 = c.contact || {};
+  const socials = $("heroSocials");
+  socials.innerHTML = "";
+  const icons = {
+    instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.3-4-1.1v6.4c0 3.4-2.4 5.9-5.8 5.9S5 18.9 5 15.7c0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.1 0 1.3 1 2.3 2.4 2.3s2.5-1 2.5-2.6V3h3.4z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.4 13 1.8 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.5 1.1z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
+  };
+  const addSocial = (key, href) => {
+    if (!href) return;
+    const a = el("a", "social");
+    a.href = href; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", key);
+    a.innerHTML = icons[key];
+    socials.appendChild(a);
+  };
+  addSocial("instagram", contact0.instagram);
+  addSocial("tiktok", contact0.tiktok);
+  addSocial("telegram", contact0.telegram);
+  addSocial("whatsapp", contact0.whatsapp ? "https://wa.me/" + String(contact0.whatsapp).replace(/\D/g, "") : "");
+  const handle = $("heroHandle");
+  const ig = String(contact0.instagram || "").match(/instagram\.com\/([^/?#]+)/);
+  if (ig) { handle.textContent = "@" + ig[1]; handle.href = contact0.instagram; handle.target = "_blank"; handle.rel = "noopener"; }
+  else if (contact0.email) { handle.textContent = contact0.email; handle.href = "mailto:" + contact0.email; }
+
+  // ticker (only if present on the page)
   const ticker = $("ticker");
-  ticker.innerHTML = "";
-  const items = (c.ticker && c.ticker.length ? c.ticker : ["Reels", "Promo videos", "Social media"]);
-  for (let r = 0; r < 2; r++) items.forEach((t) => { ticker.appendChild(el("span", "", t)); ticker.appendChild(el("i", "", "●")); });
+  if (ticker) {
+    ticker.innerHTML = "";
+    const items = (c.ticker && c.ticker.length ? c.ticker : ["Reels", "Promo videos", "Social media"]);
+    for (let r = 0; r < 2; r++) items.forEach((t) => { ticker.appendChild(el("span", "", t)); ticker.appendChild(el("i", "", "●")); });
+  }
 
   renderWorks(Array.isArray(c.works) ? c.works : []);
 
@@ -104,6 +134,21 @@ function render(c) {
   if (contact.tiktok) add(contact.tiktok, "TikTok", false);
   if (contact.telegram) add(contact.telegram, "Telegram", false);
 }
+
+/* ---------------- giant name fits the screen width ---------------- */
+function fitName() {
+  const name = $("heroBig");
+  const box = name && name.closest(".hero");
+  if (!name || !box) return;
+  name.style.fontSize = "100px";
+  const w = name.getBoundingClientRect().width || 1;
+  name.style.fontSize = (100 * (box.clientWidth * 0.94) / w).toFixed(2) + "px";
+  const r = name.getBoundingClientRect(), hb = box.getBoundingClientRect();
+  box.style.setProperty("--nb", Math.round(r.bottom - hb.top + 18) + "px");
+}
+window.addEventListener("resize", fitName);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+fitName();
 
 /* ---------------- works grid ---------------- */
 let allWorks = [];
