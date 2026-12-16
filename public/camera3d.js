@@ -6,10 +6,11 @@ import { RoundedBoxGeometry } from "/vendor/RoundedBoxGeometry.js";
 const canvas = document.getElementById("hero3d");
 const hero = document.querySelector(".hero");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: mobile ? "low-power" : "high-performance" });
 } catch (e) {
   canvas.remove();
 }
@@ -17,7 +18,8 @@ try {
 if (renderer) init();
 
 function init() {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); canvas.style.display = "none"; });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -172,7 +174,7 @@ function init() {
   scene.add(new THREE.AmbientLight(0xffffff, 0.15));
 
   /* ---------- dust particles ---------- */
-  const count = 420;
+  const count = mobile ? 120 : 420;
   const pos = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     pos[i * 3] = (Math.random() - 0.5) * 14;

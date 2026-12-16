@@ -321,12 +321,13 @@ h2 {
 /* colored light behind the glass */
 .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .bg-orbs span {
-  position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%;
-  filter: blur(90px); opacity: .22; animation: orb 26s ease-in-out infinite alternate;
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--o), transparent);
+  animation: orb 26s ease-in-out infinite alternate;
 }
-.bg-orbs span:nth-child(1) { background: #ff3b30; left: -12vmax; top: 40vh; }
-.bg-orbs span:nth-child(2) { background: #ffd23f; right: -14vmax; top: 120vh; animation-delay: -8s; opacity: .16; }
-.bg-orbs span:nth-child(3) { background: #3d6bff; left: 30vw; top: 220vh; animation-delay: -15s; opacity: .18; }
+.bg-orbs span:nth-child(1) { --o: rgba(255, 59, 48, .22); left: -30vmax; top: 30vh; }
+.bg-orbs span:nth-child(2) { --o: rgba(255, 210, 63, .14); right: -30vmax; top: 110vh; animation-delay: -8s; }
+.bg-orbs span:nth-child(3) { --o: rgba(61, 107, 255, .16); left: 10vw; top: 210vh; animation-delay: -15s; }
 @keyframes orb { to { transform: translate(8vmax, -40vh) scale(1.15); } }
 body { background: var(--bg); }
 .section, .footer, .filmstrip { position: relative; }
@@ -439,4 +440,27 @@ body { padding-bottom: 46px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .service, .process li, .timeline, .card .meta { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg-2); }
+}
+
+/* phone film strip (CSS, no WebGL) */
+.film-css { overflow: hidden; display: grid; align-items: center; }
+.film-css-strip {
+  display: flex; width: max-content; height: 140px; justify-self: start;
+  transform-origin: 0 50%; transform: rotate(-4deg) translateX(0);
+  animation: film 40s linear infinite;
+  filter: drop-shadow(0 18px 24px rgba(0,0,0,.55));
+}
+.film-css-strip img { height: 100%; width: auto; display: block; }
+@keyframes film { to { transform: rotate(-4deg) translateX(-50%); } }
+
+/* phones: keep blur only on small bars, no moving layers; stops the browser running out of memory */
+@media (max-width: 860px), (pointer: coarse) {
+  .bg-orbs span { animation: none; }
+  .grain { display: none; }
+  .service, .process li, .empty, .filter, .btn-ghost, .eyebrow, .card .meta, .player-close, .card .dur {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .service, .process li, .empty { background: rgba(28, 28, 34, .82); }
+  .card .meta { background: rgba(12, 12, 15, .78); }
+  .filmstrip { height: 230px; }
 }
